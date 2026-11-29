@@ -41,6 +41,75 @@ const ColumnHead = ({ ur, en }) => (
   </thead>
 );
 
+const DayPage = ({ day, pageNo, openKhata, khataName }) => (
+  <div className="agri-card overflow-hidden print:break-after-page print:shadow-none">
+    <div className="flex justify-between items-end px-4 py-3 border-b border-border bg-bg">
+      <span className="text-xs text-text-muted font-bold">Page {pageNo}</span>
+      <div className="text-center">
+        <div className="text-lg font-bold"><span dir="rtl" lang="ur">روزنامچہ</span> / Roznamcha</div>
+        <div className="text-sm font-bold text-text-secondary">{formatDate(day.date)}</div>
+      </div>
+      <span className="text-xs text-text-muted font-bold">
+        {new Date(day.date).toLocaleDateString('en-PK', { month: 'long', year: 'numeric' })}
+      </span>
+    </div>
+
+    <div className="grid grid-cols-1 lg:grid-cols-2 print:grid-cols-2 lg:divide-x print:divide-x divide-border">
+      {/* Kharch (left, as in the book) */}
+      <div className="overflow-x-auto">
+        <table className="w-full text-left">
+          <ColumnHead ur="تفصیلِ خرچ" en="Payments (Kharch)" />
+          <tbody>
+            {day.kharch.map(l => <LineRow key={l.key} l={l} onOpenKhata={openKhata} khataName={khataName} />)}
+            {!day.kharch.length && (
+              <tr><td colSpan="3" className="px-3 py-4 text-center text-xs text-text-muted">No payments</td></tr>
+            )}
+          </tbody>
+          <tfoot>
+            <tr className="border-t-2 border-text-primary/40">
+              <td className="px-3 py-2 font-bold"><Bi ur="میزان خرچ" en="Total payments" /></td>
+              <td />
+              <td className="px-3 py-2 text-right font-bold font-pkr text-expense">{amt(day.totalOut)}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      {/* Aamdan (right) */}
+      <div className="overflow-x-auto">
+        <table className="w-full text-left">
+          <ColumnHead ur="تفصیلِ آمدن" en="Receipts (Aamdan)" />
+          <tbody>
+            <tr className="border-b border-border/60 bg-bg/60">
+              <td className="px-3 py-1.5 text-[13px] font-bold"><Bi ur="سابقہ" en="Opening balance (b/f)" /></td>
+              <td />
+              <td className="px-3 py-1.5 text-right font-pkr text-[13px] font-bold">{amt(day.opening)}</td>
+            </tr>
+            {day.aamdan.map(l => <LineRow key={l.key} l={l} onOpenKhata={openKhata} khataName={khataName} />)}
+          </tbody>
+          <tfoot>
+            <tr className="border-t-2 border-text-primary/40">
+              <td className="px-3 py-1.5 font-bold"><Bi ur="میزان" en="Total incl. opening" /></td>
+              <td />
+              <td className="px-3 py-1.5 text-right font-bold font-pkr">{amt(day.grandIn)}</td>
+            </tr>
+            <tr>
+              <td className="px-3 py-1.5"><Bi ur="خرچ" en="Less payments" /></td>
+              <td />
+              <td className="px-3 py-1.5 text-right font-pkr text-expense">− {amt(day.totalOut)}</td>
+            </tr>
+            <tr className="border-t-2 border-double border-text-primary/60 bg-revenue/5">
+              <td className="px-3 py-2 font-bold"><Bi ur="بقایا" en="Closing balance (c/f)" /></td>
+              <td />
+              <td className={`px-3 py-2 text-right font-bold font-pkr ${day.closing < 0 ? 'text-expense' : 'text-revenue'}`}>{amt(day.closing)}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+);
+
 const Roznamcha = () => {
   const orgId = localStorage.getItem('agripro_current_org_id');
   const { data: farms = [] } = useFarms(orgId);
@@ -56,6 +125,10 @@ const Roznamcha = () => {
   const [tab, setTab] = useState('day');
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedFolio, setSelectedFolio] = useState(null);
+  // 'day' = one page at a time; 'range' = every day between two dates (for printing / tallying with the book).
+  const [view, setView] = useState('day');
+  const [rangeFrom, setRangeFrom] = useState('');
+  const [rangeTo, setRangeTo] = useState('');
   const [newKhata, setNewKhata] = useState({ folio: '', name: '', name_ur: '' });
   const [savingKhata, setSavingKhata] = useState(false);
 
@@ -85,6 +158,13 @@ const Roznamcha = () => {
     const before = days.filter(d => d.date < selectedDate);
     return before.length ? before[before.length - 1].closing : 0;
   }, [day, days, selectedDate]);
+
+  // Page numbers stay the same as in single-day view (index in the whole book).
+  const rangeDays = useMemo(() => {
+    const from = rangeFrom || days[0]?.date || '';
+    const to = rangeTo || days[days.length - 1]?.date || '';
+    return days.map((d, i) => ({ d, i })).filter(({ d }) => d.date >= from && d.date <= to);
+  }, [days, rangeFrom, rangeTo]);
 
   const register = useMemo(() => {
     const totals = new Map(khataTotals(lines).map(t => [t.folio ?? 0, t]));
@@ -159,17 +239,37 @@ const Roznamcha = () => {
       {tab === 'day' && (
         <>
           <div className="flex flex-wrap items-center gap-2 print:hidden">
-            <Button size="small" variant="outline" onClick={() => goDay(-1)} disabled={dayIndex <= 0}>
-              <IconChevronLeft size={16} /> Previous day
-            </Button>
-            <input type="date" className="agri-input w-auto" value={day?.date || selectedDate || ''}
-              onChange={(e) => setSelectedDate(e.target.value || null)} />
-            <Button size="small" variant="outline" onClick={() => goDay(1)} disabled={dayIndex < 0 || dayIndex >= days.length - 1}>
-              Next day <IconChevronRight size={16} />
-            </Button>
+            <div className="inline-flex rounded-lg border border-border overflow-hidden text-xs font-bold">
+              <button type="button" onClick={() => setView('day')}
+                className={`px-3 py-2 ${view === 'day' ? 'bg-primary text-white' : 'text-text-secondary hover:bg-bg'}`}>Single day</button>
+              <button type="button" onClick={() => setView('range')}
+                className={`px-3 py-2 ${view === 'range' ? 'bg-primary text-white' : 'text-text-secondary hover:bg-bg'}`}>Date range</button>
+            </div>
+            {view === 'day' ? (
+              <>
+                <Button size="small" variant="outline" onClick={() => goDay(-1)} disabled={dayIndex <= 0}>
+                  <IconChevronLeft size={16} /> Previous day
+                </Button>
+                <input type="date" className="agri-input w-auto" value={day?.date || selectedDate || ''}
+                  onChange={(e) => setSelectedDate(e.target.value || null)} />
+                <Button size="small" variant="outline" onClick={() => goDay(1)} disabled={dayIndex < 0 || dayIndex >= days.length - 1}>
+                  Next day <IconChevronRight size={16} />
+                </Button>
+              </>
+            ) : (
+              <>
+                <label className="text-xs font-bold text-text-muted">From</label>
+                <input type="date" className="agri-input w-auto" value={rangeFrom || days[0]?.date || ''}
+                  onChange={(e) => setRangeFrom(e.target.value)} />
+                <label className="text-xs font-bold text-text-muted">To</label>
+                <input type="date" className="agri-input w-auto" value={rangeTo || days[days.length - 1]?.date || ''}
+                  onChange={(e) => setRangeTo(e.target.value)} />
+                <span className="text-xs text-text-muted">{rangeDays.length} days</span>
+              </>
+            )}
             <div className="flex-1" />
             <Button size="small" variant="outline" onClick={() => window.print()}>
-              <IconPrinter size={16} /> Print / PDF
+              <IconPrinter size={16} /> {view === 'range' ? 'Print range / PDF' : 'Print / PDF'}
             </Button>
           </div>
 
@@ -177,7 +277,7 @@ const Roznamcha = () => {
             <div className="agri-card p-10 text-center text-text-muted">No entries yet.</div>
           )}
 
-          {emptyDayBalance !== null && (
+          {view === 'day' && emptyDayBalance !== null && (
             <div className="agri-card p-6 text-center">
               <p className="font-bold text-text-primary">No entries on {formatDate(selectedDate)}.</p>
               <p className="text-sm text-text-muted mt-1">
@@ -186,73 +286,12 @@ const Roznamcha = () => {
             </div>
           )}
 
-          {day && (
-            <div className="agri-card overflow-hidden">
-              <div className="flex justify-between items-end px-4 py-3 border-b border-border bg-bg">
-                <span className="text-xs text-text-muted font-bold">Page {pageNo}</span>
-                <div className="text-center">
-                  <div className="text-lg font-bold"><span dir="rtl" lang="ur">روزنامچہ</span> / Roznamcha</div>
-                  <div className="text-sm font-bold text-text-secondary">{formatDate(day.date)}</div>
-                </div>
-                <span className="text-xs text-text-muted font-bold">
-                  {new Date(day.date).toLocaleDateString('en-PK', { month: 'long', year: 'numeric' })}
-                </span>
-              </div>
+          {view === 'day' && day && <DayPage day={day} pageNo={pageNo} openKhata={openKhata} khataName={khataName} />}
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 lg:divide-x divide-border">
-                {/* Kharch (left, as in the book) */}
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left">
-                    <ColumnHead ur="تفصیلِ خرچ" en="Payments (Kharch)" />
-                    <tbody>
-                      {day.kharch.map(l => <LineRow key={l.key} l={l} onOpenKhata={openKhata} khataName={khataName} />)}
-                      {!day.kharch.length && (
-                        <tr><td colSpan="3" className="px-3 py-4 text-center text-xs text-text-muted">No payments</td></tr>
-                      )}
-                    </tbody>
-                    <tfoot>
-                      <tr className="border-t-2 border-text-primary/40">
-                        <td className="px-3 py-2 font-bold"><Bi ur="میزان خرچ" en="Total payments" /></td>
-                        <td />
-                        <td className="px-3 py-2 text-right font-bold font-pkr text-expense">{amt(day.totalOut)}</td>
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
-
-                {/* Aamdan (right) */}
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left">
-                    <ColumnHead ur="تفصیلِ آمدن" en="Receipts (Aamdan)" />
-                    <tbody>
-                      <tr className="border-b border-border/60 bg-bg/60">
-                        <td className="px-3 py-1.5 text-[13px] font-bold"><Bi ur="سابقہ" en="Opening balance (b/f)" /></td>
-                        <td />
-                        <td className="px-3 py-1.5 text-right font-pkr text-[13px] font-bold">{amt(day.opening)}</td>
-                      </tr>
-                      {day.aamdan.map(l => <LineRow key={l.key} l={l} onOpenKhata={openKhata} khataName={khataName} />)}
-                    </tbody>
-                    <tfoot>
-                      <tr className="border-t-2 border-text-primary/40">
-                        <td className="px-3 py-1.5 font-bold"><Bi ur="میزان" en="Total incl. opening" /></td>
-                        <td />
-                        <td className="px-3 py-1.5 text-right font-bold font-pkr">{amt(day.grandIn)}</td>
-                      </tr>
-                      <tr>
-                        <td className="px-3 py-1.5"><Bi ur="خرچ" en="Less payments" /></td>
-                        <td />
-                        <td className="px-3 py-1.5 text-right font-pkr text-expense">− {amt(day.totalOut)}</td>
-                      </tr>
-                      <tr className="border-t-2 border-double border-text-primary/60 bg-revenue/5">
-                        <td className="px-3 py-2 font-bold"><Bi ur="بقایا" en="Closing balance (c/f)" /></td>
-                        <td />
-                        <td className={`px-3 py-2 text-right font-bold font-pkr ${day.closing < 0 ? 'text-expense' : 'text-revenue'}`}>{amt(day.closing)}</td>
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
-              </div>
-            </div>
+          {view === 'range' && (
+            rangeDays.length ? rangeDays.map(({ d, i }) => (
+              <DayPage key={d.date} day={d} pageNo={i + 1} openKhata={openKhata} khataName={khataName} />
+            )) : <div className="agri-card p-10 text-center text-text-muted">No entries in this date range.</div>
           )}
         </>
       )}
