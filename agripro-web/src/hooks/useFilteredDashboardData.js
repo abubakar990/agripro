@@ -55,7 +55,8 @@ export const useFilteredDashboardData = () => {
     return {
       // The farms table keys on `id`, not `farm_id`.
       farms: filterByFarm(farms, farmFilter, 'id'),
-      revenue: period(revenue),
+      // Operating revenue only: sale of a fixed asset (e.g. the car) is cash in, not P&L income.
+      revenue: period(revenue).filter(r => !r.is_capital),
       // Cash in hand is a running balance, so it needs every date, not just the selected period.
       allRevenue: pointInTime(revenue),
       allExpenses: pointInTime(expenses),

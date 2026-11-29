@@ -18,7 +18,9 @@ const Reports = () => {
   const farmIds = allFarms.map(f => f.id);
 
   // Revenue & expenses drive the P&L, which is period-based -> apply the global date filter.
-  const revenue = useFilteredData(useRevenue(farmIds).data || []);
+  const periodRevenue = useFilteredData(useRevenue(farmIds).data || []);
+  // Asset sales (is_capital) are cash in but not P&L income.
+  const revenue = useMemo(() => periodRevenue.filter(r => !r.is_capital), [periodRevenue]);
   // Cash is a running balance: all dates, current farm filter (same as the Dashboard card).
   const allRevenue = useFarmFilteredData(useRevenue(farmIds).data || []);
   const allExpenses = useFarmFilteredData(useExpenses(farmIds).data || []);
