@@ -166,7 +166,7 @@ function App() {
     <ErrorBoundary>
       {overlays}
       <Router>
-        <div className="flex min-h-screen bg-bg relative">
+        <div className="flex min-h-screen bg-bg relative print:block print:min-h-0 print:bg-white">
           {isMobileSidebarOpen && (
             <div 
               className="fixed inset-0 bg-black/50 z-[100] lg:hidden"
@@ -175,7 +175,7 @@ function App() {
           )}
 
           <div className={`
-            fixed inset-y-0 left-0 z-[101] lg:relative lg:z-0
+            fixed inset-y-0 left-0 z-[101] lg:relative lg:z-0 print:hidden
             ${isMobileSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
             transition-transform duration-300 ease-in-out
           `}>
@@ -191,7 +191,8 @@ function App() {
             />
           </div>
           
-          <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+          <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden print:block print:h-auto print:overflow-visible">
+            <div className="print:hidden">
             <Header 
               farms={farms} 
               farmFilter={farmFilter} 
@@ -203,8 +204,10 @@ function App() {
               onOrgSwitch={handleOrgSwitch}
               toggleMobileSidebar={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
             />
+            </div>
             
-            <main className="flex-1 p-4 lg:p-6 overflow-y-auto">
+            <main className="flex-1 p-4 lg:p-6 overflow-y-auto print:p-0 print:overflow-visible">
+              <div className="print:hidden">
               <FarmFilterBar 
                 farms={farms} 
                 farmFilter={farmFilter} 
@@ -214,6 +217,7 @@ function App() {
                 customRange={customRange}
                 setCustomRange={setCustomRange}
               />
+              </div>
               
               <Suspense fallback={
                 <div className="flex h-64 w-full items-center justify-center">
