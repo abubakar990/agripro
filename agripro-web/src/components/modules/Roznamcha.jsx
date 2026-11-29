@@ -7,6 +7,7 @@ import { buildRoznamchaLines, buildRoznamchaDays, khataLedger, khataTotals } fro
 import { supabase } from '../../lib/supabase';
 import { toast } from '../../utils/toast';
 import Button from '../shared/Button';
+import Letterhead from '../shared/Letterhead';
 
 // Bilingual label: Urdu on top (right-to-left), English below.
 const Bi = ({ ur, en, className = '' }) => (
@@ -43,6 +44,7 @@ const ColumnHead = ({ ur, en }) => (
 
 const DayPage = ({ day, pageNo, openKhata, khataName }) => (
   <div className="agri-card overflow-hidden print:break-after-page print:shadow-none">
+    <div className="hidden print:block px-4 pt-3"><Letterhead /></div>
     <div className="flex justify-between items-end px-4 py-3 border-b border-border bg-bg">
       <span className="text-xs text-text-muted font-bold">Page {pageNo}</span>
       <div className="text-center">
@@ -368,6 +370,7 @@ const Roznamcha = () => {
             </Button>
           </div>
           <div className="agri-card overflow-hidden">
+            <div className="hidden print:block px-4 pt-3"><Letterhead /></div>
             <div className="px-4 py-3 border-b border-border bg-bg flex justify-between items-center">
               <div>
                 <div className="text-xs text-text-muted font-bold">Folio / صفحہ {selectedFolio}</div>

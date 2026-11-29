@@ -1,7 +1,120 @@
 import { useState } from 'react';
-import { IconBuildingCommunity, IconEdit, IconLoader2, IconCircleCheck, IconCalendarTime, IconAlertCircle } from '@tabler/icons-react';
+import { IconBuildingCommunity, IconEdit, IconLoader2, IconCircleCheck, IconCalendarTime, IconAlertCircle, IconPhotoUp, IconTrash } from '@tabler/icons-react';
+import { useQueryClient } from '@tanstack/react-query';
 import Button from '../../shared/Button';
 import { supabase } from '../../../lib/supabase';
+
+// Logos are stored on the organization row as a small data URL, so they are resized here first.
+const MAX_LOGO_PX = 512;
+const resizeLogo = (file) => new Promise((resolve, reject) => {
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    const scale = Math.min(1, MAX_LOGO_PX / Math.max(img.width, img.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    let data = canvas.toDataURL('image/webp', 0.9);
+    if (!data.startsWith('data:image/webp')) data = canvas.toDataURL('image/png');
+    resolve(data);
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not read this image file.')); };
+  img.src = url;
+});
+
+const BrandingCard = ({ currentOrg, canEdit, refetch }) => {
+  const [form, setForm] = useState({ name_ur: currentOrg?.name_ur || '', tagline: currentOrg?.tagline || '', logo_url: currentOrg?.logo_url || null });
+  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState(null);
+  const queryClient = useQueryClient();
+
+  const onFile = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const data = await resizeLogo(file);
+      if (data.length > 400000) throw new Error('Logo is too large even after resizing. Try a simpler image.');
+      setForm(f => ({ ...f, logo_url: data }));
+    } catch (err) {
+      setMsg({ type: 'error', text: err.message });
+    }
+  };
+
+  const save = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    setMsg(null);
+    try {
+      const { error } = await supabase.from('organizations').update({
+        name_ur: form.name_ur.trim() || null,
+        tagline: form.tagline.trim() || null,
+        logo_url: form.logo_url || null
+      }).eq('id', currentOrg.id);
+      if (error) throw error;
+      setMsg({ type: 'success', text: 'Branding saved. It now shows in the sidebar and on printed pages.' });
+      queryClient.invalidateQueries({ queryKey: ['org-branding', currentOrg.id] });
+      refetch();
+    } catch (err) {
+      setMsg({ type: 'error', text: err.message });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <form onSubmit={save} className="agri-card p-8 space-y-6">
+      <div>
+        <h3 className="text-lg font-bold text-text-primary">Company Branding</h3>
+        <p className="text-sm text-text-muted">Your logo and names appear in the sidebar and as a letterhead on printed Roznamcha, khata and report pages.</p>
+      </div>
+      <div className="flex flex-col md:flex-row gap-6">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-36 h-36 rounded-2xl border border-border bg-white flex items-center justify-center overflow-hidden">
+            {form.logo_url ? <img src={form.logo_url} alt="Company logo" className="w-full h-full object-contain" />
+              : <IconBuildingCommunity size={48} className="text-text-muted" />}
+          </div>
+          {canEdit && (
+            <div className="flex gap-2">
+              <label className="cursor-pointer inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">
+                <IconPhotoUp size={16} /> {form.logo_url ? 'Change' : 'Upload'} logo
+                <input type="file" accept="image/*" className="hidden" onChange={onFile} />
+              </label>
+              {form.logo_url && (
+                <button type="button" onClick={() => setForm(f => ({ ...f, logo_url: null }))}
+                  className="inline-flex items-center gap-1 text-xs font-bold text-expense hover:underline">
+                  <IconTrash size={14} /> Remove
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+        <div className="flex-1 space-y-4">
+          <div className="flex flex-col gap-1">
+            <label className="text-xs font-bold text-text-muted uppercase">Company name (Urdu)</label>
+            <input dir="rtl" lang="ur" className="agri-input text-lg" value={form.name_ur} disabled={!canEdit}
+              onChange={e => setForm(f => ({ ...f, name_ur: e.target.value }))} placeholder="الاسماعیل فارمز" />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label className="text-xs font-bold text-text-muted uppercase">Tagline</label>
+            <input dir="auto" className="agri-input" value={form.tagline} disabled={!canEdit}
+              onChange={e => setForm(f => ({ ...f, tagline: e.target.value }))} placeholder="جدید زراعت • بہتر مستقبل" />
+          </div>
+          {canEdit && (
+            <Button type="submit" disabled={saving}>
+              {saving ? <IconLoader2 className="animate-spin" size={14} /> : 'Save branding'}
+            </Button>
+          )}
+        </div>
+      </div>
+      {msg && (
+        <div className={`p-3 rounded-lg text-sm ${msg.type === 'success' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}`}>{msg.text}</div>
+      )}
+    </form>
+  );
+};
 
 const OrgSettings = ({ currentOrg, user, refetch }) => {
   const [isEditing, setIsEditing] = useState(false);
@@ -9,7 +122,9 @@ const OrgSettings = ({ currentOrg, user, refetch }) => {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState(null);
 
-  const isOwner = currentOrg?.organization_members?.find(m => m.user_id === user.id)?.role === 'owner';
+  const myRole = currentOrg?.organization_members?.find(m => m.user_id === user.id)?.role;
+  const isOwner = myRole === 'owner';
+  const canEditBranding = myRole === 'owner' || myRole === 'admin';
 
   const handleUpdateName = async (e) => {
     e.preventDefault();
@@ -128,6 +243,8 @@ const OrgSettings = ({ currentOrg, user, refetch }) => {
           </div>
         </div>
       </div>
+
+      {currentOrg && <BrandingCard key={currentOrg.id} currentOrg={currentOrg} canEdit={canEditBranding} refetch={refetch} />}
     </div>
   );
 };

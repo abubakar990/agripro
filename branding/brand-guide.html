@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Al Ismail Farms — Brand Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Nastaliq+Urdu:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #0F4D22; --forest: #12341C; --leaf: #4B9316; --gold: #FEC425; --blue: #007AB5; --cream: #F9F3DE;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--forest); background: #eef2ee; }
+  .page { width: 210mm; min-height: 297mm; margin: 12mm auto; background: #fff; padding: 18mm 18mm 14mm; position: relative; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  @page { size: A4; margin: 0; }
+  @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; height: 297mm; min-height: 0; overflow: hidden; page-break-after: always; } .page:last-child { page-break-after: auto; } }
+  h1, h2 { font-family: Cinzel, serif; color: var(--green); letter-spacing: .04em; margin: 0 0 6mm; }
+  h1 { font-size: 30pt; } h2 { font-size: 17pt; border-bottom: 2px solid var(--green); padding-bottom: 2mm; margin-top: 2mm; }
+  h3 { font-size: 11pt; margin: 6mm 0 2mm; color: var(--green); text-transform: uppercase; letter-spacing: .08em; }
+  p, li { font-size: 10pt; line-height: 1.55; }
+  .ur { font-family: 'Noto Naskh Arabic', serif; direction: rtl; }
+  .nastaliq { font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; line-height: 2.2; }
+  .footer { position: absolute; bottom: 8mm; left: 18mm; right: 18mm; font-size: 8pt; color: #6b7b6f; display: flex; justify-content: space-between; border-top: 1px solid #dfe7e0; padding-top: 2mm; }
+  .grid { display: grid; gap: 6mm; } .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g6 { grid-template-columns: repeat(3, 1fr); }
+  .box { border: 1px solid #dfe7e0; border-radius: 3mm; padding: 5mm; }
+  .center { text-align: center; }
+  .swatch { border-radius: 3mm; overflow: hidden; border: 1px solid #dfe7e0; }
+  .swatch .chip { height: 24mm; }
+  .swatch .info { padding: 3mm; font-size: 8.5pt; line-height: 1.5; }
+  .swatch b { font-size: 10pt; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  td, th { border-bottom: 1px solid #e3eae4; padding: 2mm; text-align: left; vertical-align: top; }
+  th { color: var(--green); font-size: 8.5pt; text-transform: uppercase; letter-spacing: .06em; }
+  .do { color: #1f7a33; font-weight: 700; } .dont { color: #b3261e; font-weight: 700; }
+  .wordmark { font-family: Cinzel, serif; font-weight: 800; color: var(--green); letter-spacing: .06em; }
+  /* mockups */
+  .letterhead { border: 1px solid #ccd7ce; height: 120mm; padding: 8mm; position: relative; font-size: 8pt; }
+  .lh-top { display: flex; align-items: center; gap: 5mm; border-bottom: 1.2mm solid var(--green); padding-bottom: 3mm; }
+  .lh-top img { height: 18mm; }
+  .lh-bottom { position: absolute; left: 8mm; right: 8mm; bottom: 6mm; border-top: .6mm solid var(--gold); padding-top: 2mm; display: flex; justify-content: space-between; color: #4a5a4e; }
+  .card { width: 85mm; height: 55mm; border-radius: 2mm; position: relative; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  .card.front { background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2mm; }
+  .card.back { background: #fff; padding: 6mm; font-size: 8pt; }
+  .card.back .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3mm; background: linear-gradient(90deg, var(--green) 0 70%, var(--gold) 70% 85%, var(--blue) 85%); }
+  .signboard { background: var(--green); color: #fff; border-radius: 3mm; padding: 6mm 8mm; display: flex; align-items: center; gap: 6mm; }
+  .signboard .badge { background: #fff; border-radius: 50%; width: 26mm; height: 26mm; display: flex; align-items: center; justify-content: center; }
+  .signboard .badge img { width: 24mm; }
+  .clear { position: relative; display: inline-block; padding: 9mm; border: 1px dashed #9fb3a3; }
+  .clear img { width: 34mm; display: block; }
+  .clear span { position: absolute; font-size: 7pt; color: #6b7b6f; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="page center">
+  <div style="margin-top: 30mm"><img src="al-ismail-logo-full.png" alt="Al Ismail Farms logo" style="width: 120mm"></div>
+  <h1 style="margin-top: 14mm">Brand Guide</h1>
+  <p class="nastaliq" style="font-size: 16pt; margin: 0">برانڈ گائیڈ</p>
+  <p style="margin-top: 10mm; color: #4a5a4e">How to use the Al Ismail Farms name, logo, colours and fonts —<br>on paper, signboards, vehicles, packaging, social media and in the AgriPro app.</p>
+  <div class="footer"><span>Al Ismail Farms · الاسماعیل فارمز</span><span>Version 1.0 · November 2026</span></div>
+</section>
+
+<!-- 2. Brand -->
+<section class="page">
+  <h2>1 · Who we are</h2>
+  <div class="grid g2">
+    <div>
+      <h3>Name</h3>
+      <p><b>English:</b> Al Ismail Farms<br><b>Urdu:</b> <span class="ur" style="font-size: 13pt">الاسماعیل فارمز</span></p>
+      <p>Always write the English name as three words with capitals — <b>Al Ismail Farms</b>. Not “Al-Ismail”, “Alismail” or “AL ISMAIL FARM”. In capitals-only settings (wordmark, signboards) use <span class="wordmark">AL ISMAIL FARMS</span>.</p>
+      <h3>Tagline</h3>
+      <p class="ur" style="font-size: 14pt; margin: 0">جدید زراعت • بہتر مستقبل</p>
+      <p>English: <i>Modern Farming · Better Future</i></p>
+    </div>
+    <div>
+      <h3>What we do</h3>
+      <table>
+        <tr><th>Line of business</th><th>Urdu</th></tr>
+        <tr><td>Tunnel farming</td><td class="ur">ٹنل فارمنگ</td></tr>
+        <tr><td>Fish farming</td><td class="ur">فش فارمنگ</td></tr>
+        <tr><td>Diverse crop cultivation (traditional &amp; modern)</td><td class="ur">روایتی اور جدید فصلیں</td></tr>
+        <tr><td>Orchards, sugarcane, livestock</td><td class="ur">باغات، کماد، مویشی</td></tr>
+      </table>
+      <h3>Personality</h3>
+      <p>Trustworthy · Modern · Rooted in the land · Generous. The brand should feel like a well-run family farm that uses modern methods — clean and confident, never flashy.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Al Ismail Farms Brand Guide</span><span>2</span></div>
+</section>
+
+<!-- 3. Logo versions -->
+<section class="page">
+  <h2>2 · Logo versions</h2>
+  <p>The full illustrated logo tells the whole story — tunnels, water, fields, livestock. It is detailed, so it only works when it is large. Use the right version for the size:</p>
+  <div class="grid g3" style="margin-top: 4mm">
+    <div class="box center">
+      <img src="al-ismail-logo-full.png" alt="" style="width: 100%">
+      <h3>A · Full logo</h3>
+      <p>Signboards, banners, brochure covers, website header, gate. <b>Minimum width 60 mm</b> (print) / 300 px (screen).</p>
+    </div>
+    <div class="box center">
+      <img src="al-ismail-emblem-512.png" alt="" style="width: 100%">
+      <h3>B · Emblem</h3>
+      <p>Letterheads, reports, invoices, the AgriPro app, packaging labels — always with the name written beside it. <b>Minimum 15 mm</b> / 64 px.</p>
+    </div>
+    <div class="box center">
+      <img src="al-ismail-mark.svg" alt="" style="width: 70%">
+      <h3>C · Simple mark</h3>
+      <p>WhatsApp/Facebook profile picture, app icon, rubber stamp, embroidery on uniforms, small stickers. Works down to <b>10 mm</b> / 32 px.</p>
+    </div>
+  </div>
+  <h3>Clear space</h3>
+  <div style="display: flex; gap: 10mm; align-items: center">
+    <div class="clear"><img src="al-ismail-emblem-512.png" alt=""><span style="top: 2mm; left: 50%; transform: translateX(-50%)">x</span></div>
+    <p>Keep empty space around the logo equal to at least <b>¼ of its width</b> (“x”) on every side. Never put text, borders or other logos inside this space.</p>
+  </div>
+  <div class="footer"><span>Al Ismail Farms Brand Guide</span><span>3</span></div>
+</section>
+
+<!-- 4. Colours -->
+<section class="page">
+  <h2>3 · Colours</h2>
+  <p>Taken directly from the logo. Green leads; gold and blue are accents (no more than about one-fifth of any design).</p>
+  <div class="grid g6" style="margin-top: 4mm">
+    <div class="swatch"><div class="chip" style="background:#0F4D22"></div><div class="info"><b>Ismail Green</b>Primary · headings, signboards<br>HEX #0F4D22<br>RGB 15 77 34<br>CMYK 81 0 56 70</div></div>
+    <div class="swatch"><div class="chip" style="background:#12341C"></div><div class="info"><b>Forest</b>Body text on light backgrounds<br>HEX #12341C<br>RGB 18 52 28<br>CMYK 65 0 46 80</div></div>
+    <div class="swatch"><div class="chip" style="background:#4B9316"></div><div class="info"><b>Leaf Green</b>Secondary · icons, highlights<br>HEX #4B9316<br>RGB 75 147 22<br>CMYK 49 0 85 42</div></div>
+    <div class="swatch"><div class="chip" style="background:#FEC425"></div><div class="info"><b>Harvest Gold</b>Accent · lines, badges<br>HEX #FEC425<br>RGB 254 196 37<br>CMYK 0 23 85 0</div></div>
+    <div class="swatch"><div class="chip" style="background:#007AB5"></div><div class="info"><b>Pond Blue</b>Fish farming, water topics<br>HEX #007AB5<br>RGB 0 122 181<br>CMYK 100 33 0 29</div></div>
+    <div class="swatch"><div class="chip" style="background:#F9F3DE"></div><div class="info"><b>Wheat Cream</b>Soft backgrounds, paper<br>HEX #F9F3DE<br>RGB 249 243 222<br>CMYK 0 2 11 2</div></div>
+  </div>
+  <h3>Combinations</h3>
+  <table>
+    <tr><th>Background</th><th>Text / logo</th><th></th></tr>
+    <tr><td>White or Wheat Cream</td><td>Ismail Green / Forest; full-colour logo</td><td class="do">Best</td></tr>
+    <tr><td>Ismail Green</td><td>White text; logo inside a white circle or white panel</td><td class="do">Good</td></tr>
+    <tr><td>Harvest Gold</td><td>Forest text only</td><td class="do">Small areas</td></tr>
+    <tr><td>Photographs</td><td>Only over a calm area, or on a white/green panel</td><td class="dont">Careful</td></tr>
+  </table>
+  <p style="font-size: 8.5pt; color: #6b7b6f">CMYK values are starting points — ask the printer for a proof and match it to the HEX colour on screen.</p>
+  <div class="footer"><span>Al Ismail Farms Brand Guide</span><span>4</span></div>
+</section>
+
+<!-- 5. Typography -->
+<section class="page">
+  <h2>4 · Fonts</h2>
+  <p>All four are free (Google Fonts) and work on Windows, Android, InPage-free printing shops and the web.</p>
+  <table>
+    <tr><th>Use</th><th>Font</th><th>Sample</th></tr>
+    <tr><td>English name &amp; headings</td><td>Cinzel (Bold / ExtraBold)</td><td><span class="wordmark" style="font-size: 16pt">AL ISMAIL FARMS</span></td></tr>
+    <tr><td>English body text</td><td>Inter (Regular / Semibold)</td><td style="font-size: 11pt">Fresh vegetables from our tunnels, every morning.</td></tr>
+    <tr><td>Urdu name &amp; headings</td><td>Noto Naskh Arabic (Bold)</td><td class="ur" style="font-size: 18pt; font-weight: 700; color: var(--green)">الاسماعیل فارمز</td></tr>
+    <tr><td>Urdu body &amp; decorative</td><td>Noto Nastaliq Urdu</td><td class="nastaliq" style="font-size: 13pt">جدید زراعت • بہتر مستقبل</td></tr>
+  </table>
+  <h3>Rules</h3>
+  <ul>
+    <li>Urdu sits on the right and English on the left when both appear side by side (as in the Roznamcha).</li>
+    <li>Use Naskh for anything that must be read quickly (signboards, vehicle doors, price boards); Nastaliq for warmth (invitations, social posts).</li>
+    <li>Do not stretch, outline or add shadows to the name.</li>
+  </ul>
+  <div class="footer"><span>Al Ismail Farms Brand Guide</span><span>5</span></div>
+</section>
+
+<!-- 6. Stationery -->
+<section class="page">
+  <h2>5 · Stationery</h2>
+  <h3>Letterhead (A4)</h3>
+  <div class="letterhead">
+    <div class="lh-top">
+      <img src="al-ismail-emblem-512.png" alt="">
+      <div style="flex: 1">
+        <div class="wordmark" style="font-size: 15pt">AL ISMAIL FARMS</div>
+        <div class="ur" style="text-align: left; font-size: 10pt">جدید زراعت • بہتر مستقبل</div>
+      </div>
+      <div class="ur" style="font-size: 18pt; font-weight: 700; color: var(--green)">الاسماعیل فارمز</div>
+    </div>
+    <p style="margin-top: 8mm; color: #9aa89d">Date: ____________<br><br>Letter text in Inter 10–11 pt, Forest colour…</p>
+    <div class="lh-bottom"><span>Sardargarh · [address]</span><span>[phone] · [email]</span></div>
+  </div>
+  <h3>Visiting card (85 × 55 mm)</h3>
+  <div style="display: flex; gap: 8mm">
+    <div class="card front">
+      <img src="al-ismail-mark.svg" alt="" style="width: 22mm">
+      <div class="wordmark" style="color: #fff; font-size: 12pt">AL ISMAIL FARMS</div>
+      <div class="ur" style="font-size: 10pt">الاسماعیل فارمز</div>
+    </div>
+    <div class="card back">
+      <div style="font-weight: 700; font-size: 11pt">[Name]</div>
+      <div style="color: #4a5a4e">[Title]</div>
+      <div style="margin-top: 5mm; line-height: 1.7">📞 [phone]<br>✉ [email]<br>📍 Sardargarh, [district]</div>
+      <div class="bar"></div>
+    </div>
+  </div>
+  <p style="margin-top: 5mm">The AgriPro app already prints this letterhead (emblem, English and Urdu name, tagline) on Roznamcha, khata and report pages.</p>
+  <div class="footer"><span>Al Ismail Farms Brand Guide</span><span>6</span></div>
+</section>
+
+<!-- 7. Signage & social -->
+<section class="page">
+  <h2>6 · Signboards, vehicles &amp; social media</h2>
+  <h3>Gate / roadside signboard</h3>
+  <div class="signboard">
+    <div class="badge"><img src="al-ismail-mark.svg" alt=""></div>
+    <div style="flex: 1">
+      <div class="wordmark" style="color: #fff; font-size: 22pt">AL ISMAIL FARMS</div>
+      <div style="color: var(--gold); font-weight: 700; letter-spacing: .1em; font-size: 9pt">TUNNEL FARMING · FISH FARMING · CROPS</div>
+    </div>
+    <div class="ur" style="font-size: 26pt; font-weight: 700">الاسماعیل فارمز</div>
+  </div>
+  <p>Large signboards may use the full illustrated logo on a white panel instead of the simple mark. Keep strong contrast: white on Ismail Green reads from far away.</p>
+  <h3>Vehicles, uniforms, stamps</h3>
+  <ul>
+    <li><b>Vehicle doors:</b> simple mark + name in white on green, or green on white. No illustration.</li>
+    <li><b>Uniforms / caps:</b> simple mark embroidered in Ismail Green, 5–6 cm wide.</li>
+    <li><b>Rubber stamp:</b> simple mark in one colour, ring text “AL ISMAIL FARMS · الاسماعیل فارمز”.</li>
+  </ul>
+  <h3>Social media</h3>
+  <ul>
+    <li><b>Profile picture</b> (WhatsApp, Facebook, Instagram): simple mark — the round shape fits the circular crop.</li>
+    <li><b>Cover / banner:</b> full logo on the left, a real farm photo on the right.</li>
+    <li><b>Posts:</b> real photos from the farm; a thin Ismail Green bar at the bottom with the emblem and name.</li>
+  </ul>
+  <div class="footer"><span>Al Ismail Farms Brand Guide</span><span>7</span></div>
+</section>
+
+<!-- 8. Do / don't + next steps -->
+<section class="page">
+  <h2>7 · Do &amp; don’t</h2>
+  <table>
+    <tr><th class="do">Do</th><th class="dont">Don’t</th></tr>
+    <tr><td>Use the version that fits the size (full / emblem / mark)</td><td>Shrink the full logo onto a visiting card or profile picture — the text becomes unreadable</td></tr>
+    <tr><td>Keep the clear space around the logo</td><td>Squeeze, stretch, rotate or crop the logo</td></tr>
+    <tr><td>Use the six brand colours</td><td>Recolour the logo or put it on busy photos</td></tr>
+    <tr><td>Write “Al Ismail Farms” consistently</td><td>Mix spellings (Al-Ismail, Alismail, Ismail Farm)</td></tr>
+    <tr><td>Use real farm photographs</td><td>Use stock images of farms that are not ours</td></tr>
+  </table>
+
+  <h2 style="margin-top: 10mm">8 · Recommended next steps</h2>
+  <ol>
+    <li><b>Get the full logo redrawn as a vector</b> (AI / SVG / PDF). The current file is a picture (JPG) — it will blur on a large signboard or flex. Any designer can trace it; ask for the full logo, the emblem and the English/Urdu wordmarks as separate vector files.</li>
+    <li><b>Refine the simple mark.</b> <i>al-ismail-mark.svg</i> in this folder is a working draft that already prints sharp at any size; a designer can polish it to match the illustration style.</li>
+    <li><b>Order a print proof</b> of the letterhead and visiting card to check the green and gold on paper.</li>
+    <li><b>Upload the emblem in AgriPro</b> → Settings → Organization → Company Branding, so all app printouts carry the letterhead.</li>
+  </ol>
+  <h3>Files in this folder</h3>
+  <table>
+    <tr><td>al-ismail-logo-full.png</td><td>Full illustrated logo (original, 1254 px)</td></tr>
+    <tr><td>al-ismail-emblem-512.png</td><td>Emblem only (no text), 512 × 512 px — use in the app and on letterheads</td></tr>
+    <tr><td>al-ismail-mark.svg</td><td>Simple vector mark — profile pictures, stamps, icons, embroidery</td></tr>
+    <tr><td>brand-guide.html</td><td>This guide — open in Chrome/Edge and print → Save as PDF (A4)</td></tr>
+  </table>
+  <div class="footer"><span>Al Ismail Farms Brand Guide</span><span>8</span></div>
+</section>
+
+</body>
+</html>

@@ -96,6 +96,21 @@ export const useKhatas = (orgId) => {
   });
 };
 
+/** Company branding (name, Urdu name, tagline, logo) for headers and printed letterheads. */
+export const useOrgBranding = (orgId) => {
+  return useQuery({
+    queryKey: ['org-branding', orgId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('organizations').select('id, name, name_ur, tagline, logo_url').eq('id', orgId).maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!orgId,
+    staleTime: 10 * 60 * 1000
+  });
+};
+
 export const useCategories = (orgId) => {
   return useQuery({
     queryKey: ['categories', orgId],

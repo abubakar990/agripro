@@ -104,14 +104,23 @@ const Sidebar = ({ isCollapsed, setIsCollapsed, creditEntries = [], currentOrg, 
       className={`bg-primary h-screen sticky top-0 transition-all duration-300 flex flex-col shadow-2xl lg:shadow-none ${isCollapsed ? 'w-[60px]' : 'w-[230px]'}`}
     >
       <div className="h-[58px] flex items-center justify-between px-4 border-b border-white border-opacity-10">
-        {!isCollapsed && (
+        {!isCollapsed && (currentOrg?.logo_url ? (
+          // Company brand first; AgriPro stays as the product name underneath.
+          <div className="flex items-center gap-2 min-w-0">
+            <img src={currentOrg.logo_url} alt="" className="h-9 w-9 rounded-md bg-white object-contain p-0.5 flex-shrink-0" />
+            <div className="flex flex-col min-w-0">
+              <span className="text-white font-bold text-sm leading-tight truncate">{currentOrg.name}</span>
+              <span className="text-white text-opacity-50 text-[10px] font-bold uppercase tracking-wider">AgriPro</span>
+            </div>
+          </div>
+        ) : (
           <div className="flex flex-col min-w-0">
             <span className="text-white font-bold text-lg leading-tight tracking-tight">AgriPro</span>
             <span className="text-white text-opacity-50 text-[10px] font-bold truncate uppercase tracking-wider">
               {currentOrg?.name || 'Loading Org...'}
             </span>
           </div>
-        )}
+        ))}
         <div className="flex items-center">
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
